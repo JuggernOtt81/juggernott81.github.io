@@ -4,20 +4,69 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Lawson Ott — software engineer, solutions architect, and AI systems specialist.">
+  <meta name="theme-color" content="#F5F1E6">
   <title>Lawson Ott — Software Engineering &amp; AI</title>
+  <script>
+    (() => {
+      const saved = localStorage.getItem("lawson-theme");
+      const mode = saved === "light" || saved === "dark" ? saved : "system";
+      const resolved = mode === "system"
+        ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+        : mode;
+      document.documentElement.dataset.theme = resolved;
+      document.documentElement.dataset.themeMode = mode;
+    })();
+  </script>
   <style>
-    :root {
-      --coffee: #241A14;
-      --espresso: #3A2B20;
-      --paper: #F5F1E6;
-      --oat: #DDD3BE;
-      --line: #C2B49D;
-      --walnut: #76563D;
-      --copper: #B77A45;
-      --sage: #7D8167;
+    :root,
+    :root[data-theme="light"] {
+      --page: #F5F1E6;
+      --surface: #EDE5D2;
+      --ink: #241A14;
+      --ink-soft: #3A2B20;
       --muted: #77705F;
-      --ink: var(--coffee);
-      --signal: var(--copper);
+      --line: #C2B49D;
+      --accent: #A96538;
+      --accent-strong: #76563D;
+      --sage: #777A5D;
+      --agency-bg: #241A14;
+      --agency-text: #F5F1E6;
+      --agency-muted: #DDD3BE;
+      --agency-line: #76563D;
+      --header-bg: rgba(245, 241, 230, 0.96);
+      --button-bg: #241A14;
+      --button-hover: #3A2B20;
+      --button-text: #F5F1E6;
+      --portrait-bg: #DDD3BE;
+      --control-bg: #EDE5D2;
+      --control-active: #241A14;
+      --control-active-text: #F5F1E6;
+      --signal: var(--accent);
+    }
+
+    :root[data-theme="dark"] {
+      --page: #120E0B;
+      --surface: #1B1511;
+      --ink: #F1E8D5;
+      --ink-soft: #D7CDB8;
+      --muted: #A99E88;
+      --line: #49392E;
+      --accent: #D49A5F;
+      --accent-strong: #A96F43;
+      --sage: #9DA27D;
+      --agency-bg: #E8DFC9;
+      --agency-text: #241A14;
+      --agency-muted: #5E5143;
+      --agency-line: #BBAE95;
+      --header-bg: rgba(18, 14, 11, 0.96);
+      --button-bg: #E8DFC9;
+      --button-hover: #D49A5F;
+      --button-text: #241A14;
+      --portrait-bg: #2A2018;
+      --control-bg: #201812;
+      --control-active: #E8DFC9;
+      --control-active-text: #241A14;
+      --signal: var(--accent);
     }
 
     * { box-sizing: border-box; }
@@ -26,7 +75,7 @@
 
     body {
       margin: 0;
-      background: var(--paper);
+      background: var(--page);
       color: var(--ink);
       font-family: "Avenir Next", "Century Gothic", sans-serif;
       letter-spacing: 0;
@@ -45,13 +94,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(245, 241, 230, 0.96);
+      background: var(--header-bg);
     }
 
     .brand {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 20px;
       font-weight: 700;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 22px;
     }
 
     nav { display: flex; gap: 28px; }
@@ -63,6 +118,36 @@
     }
 
     nav a:hover { border-bottom-color: var(--ink); }
+
+    .theme-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      width: 210px;
+      height: 34px;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 4px;
+      background: var(--control-bg);
+    }
+
+    .theme-switcher button {
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--muted);
+      font: 700 11px/1 "Avenir Next", "Century Gothic", sans-serif;
+      cursor: pointer;
+    }
+
+    .theme-switcher button[aria-pressed="true"] {
+      background: var(--control-active);
+      color: var(--control-active-text);
+    }
+
+    .theme-switcher button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
 
     .hero {
       min-height: calc(100vh - 76px);
@@ -128,15 +213,15 @@
       display: inline-flex;
       align-items: center;
       padding: 0 18px;
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--button-bg);
+      color: var(--button-text);
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       border-radius: 2px;
     }
 
-    .button:hover { background: var(--espresso); }
+    .button:hover { background: var(--button-hover); }
 
     .text-link {
       font-size: 13px;
@@ -147,7 +232,7 @@
     .portrait {
       position: relative;
       overflow: hidden;
-      background: var(--oat);
+      background: var(--portrait-bg);
     }
 
     .portrait img {
@@ -199,7 +284,7 @@
     .intro p {
       max-width: 720px;
       margin: 30px 0 0;
-      color: var(--espresso);
+      color: var(--ink-soft);
       font-size: 20px;
       line-height: 1.55;
     }
@@ -248,8 +333,8 @@
     }
 
     .agency {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--agency-bg);
+      color: var(--agency-text);
     }
 
     .agency-inner {
@@ -266,7 +351,7 @@
       margin: 30px 0 0;
       font-size: 20px;
       line-height: 1.55;
-      color: var(--oat);
+      color: var(--agency-muted);
     }
 
     .agency-meta {
@@ -276,7 +361,7 @@
       margin-top: 54px;
     }
 
-    .meta-item { border-top: 1px solid var(--walnut); padding-top: 14px; }
+    .meta-item { border-top: 1px solid var(--agency-line); padding-top: 14px; }
 
     .meta-item strong {
       display: block;
@@ -314,8 +399,10 @@
     @media (max-width: 820px) {
       .shell { width: min(100% - 32px, 1180px); }
       header { height: 64px; }
+      .header-actions { gap: 8px; }
       nav { gap: 14px; }
       nav a:first-child { display: none; }
+      .theme-switcher { width: 156px; }
 
       .hero {
         min-height: auto;
@@ -366,11 +453,18 @@
 <body>
   <header class="shell">
     <a class="brand" href="#top" style="text-decoration:none">Lawson Ott</a>
-    <nav aria-label="Primary navigation">
-      <a href="#work">Expertise</a>
-      <a href="#agency">TPS</a>
-      <a href="https://github.com/JuggernOtt81" target="_blank" rel="noreferrer">GitHub</a>
-    </nav>
+    <div class="header-actions">
+      <nav aria-label="Primary navigation">
+        <a href="#work">Expertise</a>
+        <a href="#agency">TPS</a>
+        <a href="https://github.com/JuggernOtt81" target="_blank" rel="noreferrer">GitHub</a>
+      </nav>
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" data-theme-mode="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-mode="dark" aria-pressed="false">Dark</button>
+        <button type="button" data-theme-mode="system" aria-pressed="true">System</button>
+      </div>
+    </div>
   </header>
 
   <main id="top" class="shell">
@@ -461,5 +555,39 @@
       <a href="https://github.com/JuggernOtt81" target="_blank" rel="noreferrer">GitHub</a>
     </div>
   </footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const media = matchMedia("(prefers-color-scheme: dark)");
+      const meta = document.querySelector('meta[name="theme-color"]');
+      const buttons = [...document.querySelectorAll("[data-theme-mode]")];
+
+      function apply(mode) {
+        const resolved = mode === "system"
+          ? (media.matches ? "dark" : "light")
+          : mode;
+
+        root.dataset.theme = resolved;
+        root.dataset.themeMode = mode;
+        localStorage.setItem("lawson-theme", mode);
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.dataset.themeMode === mode));
+        });
+        meta.setAttribute("content", resolved === "dark" ? "#120E0B" : "#F5F1E6");
+      }
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => apply(button.dataset.themeMode));
+      });
+
+      media.addEventListener("change", () => {
+        if ((root.dataset.themeMode || "system") === "system") {
+          apply("system");
+        }
+      });
+
+      apply(root.dataset.themeMode || "system");
+    })();
+  </script>
 </body>
 </html>
