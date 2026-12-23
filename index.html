@@ -7,11 +7,17 @@
   <title>Lawson Ott — Software Engineering &amp; AI</title>
   <style>
     :root {
-      --ink: #171916;
-      --paper: #f3f1eb;
-      --line: #cac8bf;
-      --signal: #c7ff3d;
-      --muted: #696c64;
+      --coffee: #241A14;
+      --espresso: #3A2B20;
+      --paper: #F5F1E6;
+      --oat: #DDD3BE;
+      --line: #C2B49D;
+      --walnut: #76563D;
+      --copper: #B77A45;
+      --sage: #7D8167;
+      --muted: #77705F;
+      --ink: var(--coffee);
+      --signal: var(--copper);
     }
 
     * { box-sizing: border-box; }
@@ -39,7 +45,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background: rgba(243, 241, 235, 0.96);
+      background: rgba(245, 241, 230, 0.96);
     }
 
     .brand {
@@ -123,14 +129,14 @@
       align-items: center;
       padding: 0 18px;
       background: var(--ink);
-      color: #fff;
+      color: var(--paper);
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       border-radius: 2px;
     }
 
-    .button:hover { background: #30332e; }
+    .button:hover { background: var(--espresso); }
 
     .text-link {
       font-size: 13px;
@@ -141,7 +147,7 @@
     .portrait {
       position: relative;
       overflow: hidden;
-      background: #d4d2c8;
+      background: var(--oat);
     }
 
     .portrait img {
@@ -193,7 +199,7 @@
     .intro p {
       max-width: 720px;
       margin: 30px 0 0;
-      color: #3e413b;
+      color: var(--espresso);
       font-size: 20px;
       line-height: 1.55;
     }
@@ -237,7 +243,7 @@
 
     .cap-detail {
       max-width: 540px;
-      color: #52564f;
+      color: var(--muted);
       line-height: 1.55;
     }
 
@@ -260,7 +266,7 @@
       margin: 30px 0 0;
       font-size: 20px;
       line-height: 1.55;
-      color: #d0d1ca;
+      color: var(--oat);
     }
 
     .agency-meta {
@@ -270,7 +276,7 @@
       margin-top: 54px;
     }
 
-    .meta-item { border-top: 1px solid #55584f; padding-top: 14px; }
+    .meta-item { border-top: 1px solid var(--walnut); padding-top: 14px; }
 
     .meta-item strong {
       display: block;
