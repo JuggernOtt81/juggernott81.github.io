@@ -286,9 +286,23 @@
     footer {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      gap: 24px;
       padding: 26px 0;
       font-size: 12px;
       color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 18px;
+    }
+
+    .footer-links a {
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
     }
 
     @media (max-width: 820px) {
@@ -330,7 +344,16 @@
 
       .agency-inner { padding: 64px 0; }
       .agency-meta { grid-template-columns: 1fr; }
-      footer { gap: 20px; }
+      footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .footer-links {
+        justify-content: flex-start;
+        gap: 14px 18px;
+      }
     }
   </style>
 </head>
@@ -426,7 +449,11 @@
 
   <footer class="shell">
     <span>Lawson Ott</span>
-    <a href="https://github.com/JuggernOtt81" target="_blank" rel="noreferrer">github.com/JuggernOtt81</a>
+    <div class="footer-links" aria-label="Online profiles">
+      <a href="https://www.juggernott81.com" target="_blank" rel="noreferrer">Web</a>
+      <a href="https://x.com/juggernott81" target="_blank" rel="noreferrer">X</a>
+      <a href="https://github.com/JuggernOtt81" target="_blank" rel="noreferrer">GitHub</a>
+    </div>
   </footer>
 </body>
 </html>
